@@ -192,7 +192,8 @@ private func tempDir() throws -> URL {
     }
     #expect(failures.list.isEmpty, "\(failures.list)")
     let (edit, revision) = try bundle.readEditStamped()
-    #expect(edit.cuts == (0..<processes).map { TimeRange(start: Double(2 * $0), end: Double(2 * $0 + 1)) })
+    let expectedCuts: [TimeRange] = (0..<processes).map { TimeRange(start: Double(2 * $0), end: Double(2 * $0 + 1)) }
+    #expect(edit.cuts == expectedCuts)
     #expect(edit.chapters.count == threads * each)
     #expect(revision == 1 + processes + threads * each)
 }

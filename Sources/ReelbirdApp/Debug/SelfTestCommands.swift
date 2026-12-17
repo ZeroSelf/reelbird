@@ -43,8 +43,9 @@ extension SelfTest {
             for item in m.items {
                 if let sub = item.submenu { walk(sub) }
                 guard !item.keyEquivalent.isEmpty else { continue }
+                let key = item.keyEquivalent, mask = item.keyEquivalentModifierMask.intersection([.command, .shift, .option, .control])
                 if let s = commands.compactMap(\.shortcut).first(where: {
-                    $0.menuKeyEquivalent == item.keyEquivalent && $0.menuModifierMask == item.keyEquivalentModifierMask.intersection([.command, .shift, .option, .control])
+                    $0.menuKeyEquivalent == key && $0.menuModifierMask == mask
                 }) { menuKeys.insert(s) }
             }
         }

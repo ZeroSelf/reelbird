@@ -117,7 +117,7 @@ enum Synthetic {
         nonisolated(unsafe) let videoRef = video, audioRef = audio, adaptorRef = adaptor
         let failure = Mutex<(any Error)?>(nil)
         await withTaskGroup(of: Void.self) { group in
-            group.addTask {
+            group.addTask { @Sendable in
                 await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in
                     nonisolated(unsafe) var frame = 0
                     nonisolated(unsafe) var done = false
@@ -145,7 +145,7 @@ enum Synthetic {
                     }
                 }
             }
-            group.addTask {
+            group.addTask { @Sendable in
                 await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in
                     nonisolated(unsafe) var pos = 0
                     nonisolated(unsafe) var done = false
