@@ -180,11 +180,17 @@ private enum AnalyzerTranscription {
         var temporary: URL?
         defer { if let temporary { try? FileManager.default.removeItem(at: temporary) } }
         do {
-            let last: CMTime?
+            var last: CMTime?
+            var analyzed = false
+            // `AssetInputSequenceProvider` only exists in the macOS 27 SDK (Swift 6.4).
+            #if compiler(>=6.4)
             if #available(macOS 27, *), input == .automatic {
                 let provider = try await AssetInputSequenceProvider.provider(from: AVURLAsset(url: url), compatibleWith: [transcriber])
                 last = try await analyzer.analyzeSequence(provider.analyzerInputs)
-            } else {
+                analyzed = true
+            }
+            #endif
+            if !analyzed {
                 let file: AVAudioFile
                 if let f = try? AVAudioFile(forReading: url) {
                     file = f

@@ -200,9 +200,12 @@ private enum FMStory {
         } catch let e as StorySuggesterError {
             throw e
         } catch {
+            // The type only exists in the macOS 27 SDK (Swift 6.4).
+            #if compiler(>=6.4)
             if #available(macOS 27, *), let lm = error as? LanguageModelError {
                 if case .contextSizeExceeded = lm { throw Overflow() }
             }
+            #endif
             throw StorySuggesterError.failed("Apple Intelligence couldn't summarise this recording: \(error.localizedDescription)")
         }
     }

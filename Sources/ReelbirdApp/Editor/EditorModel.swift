@@ -1024,7 +1024,7 @@ enum CaptionState: Equatable {
     func publish() {
         // An existing link updates where it lives; a new one goes where Settings › Sharing says.
         guard let (dest, secret) = manifest.share.flatMap(services.share.destination(for:))
-                ?? services.share.loadDestination().flatMap({ d in services.share.secret().map { (d, $0) } }) else { return }
+                ?? services.share.loadDestination().flatMap({ d in self.services.share.secret().map { (d, $0) } }) else { return }
         shareState = .working("Rendering", 0)
         saveNow() // the share service reads title and chapters from edit.json
         let services = services, bundle = bundle, edit = edit
@@ -1111,7 +1111,7 @@ enum CaptionState: Equatable {
     /// With `showCaptions` false (Clean Up needs the words) captions stay as they are: hidden if they were.
     func generateCaptions(language: String? = nil, showCaptions: Bool = true, then: (@MainActor () -> Void)? = nil,
                           otherwise: (@MainActor () -> Void)? = nil) {
-        guard let kind = [TrackKind.microphone, .systemAudio].first(where: { bundle.mediaURL(for: $0, in: manifest) != nil }),
+        guard let kind = [TrackKind.microphone, .systemAudio].first(where: { self.bundle.mediaURL(for: $0, in: manifest) != nil }),
               let audio = bundle.mediaURL(for: kind, in: manifest) else {
             captionState = .failed("This recording has no audio to caption.")
             otherwise?()
